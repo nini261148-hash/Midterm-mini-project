@@ -1,0 +1,175 @@
+/* 1. GLOBAL STYLES & FONTS */
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Prompt', sans-serif;
+    background: linear-gradient(135deg, #a8dadc 0%, #457b9d 100%); /* ไล่เฉดสีฟ้า-น้ำเงิน */
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* เต็มจอแนวตั้ง */
+    padding: 20px;
+}
+
+/* 2. CONTAINER (กรอบหลักของเว็บ) */
+.container {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 450px; /* จำกัดความกว้าง */
+    padding: 30px;
+    text-align: center;
+    animation: fadeIn 1s ease-out; /* แอนิเมชันตอนโหลด */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 3. HEADER */
+header h1 {
+    font-size: 2.5rem;
+    color: #1d3557; /* สีน้ำเงินเข้ม */
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+header p {
+    font-size: 1.1rem;
+    color: #457b9d; /* สีฟ้าหม่น */
+    margin-bottom: 30px;
+}
+
+/* 4. RANDOM SECTION (ส่วนสุ่มตัวเลข) */
+.random-section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* ระยะห่างระหว่างองค์ประกอบ */
+}
+
+.input-group {
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #1d3557;
+}
+
+input[type="number"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #a8dadc; /* ขอบสีฟ้าอ่อน */
+    border-radius: 10px;
+    font-size: 1.1rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+input[type="number"]:focus {
+    border-color: #457b9d; /* ขอบเปลี่ยนสีตอนโฟกัส */
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(90deg, #e63946 0%, #f4a261 100%); /* ไล่เฉดสีแดง-ส้ม */
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 15px rgba(230, 57, 70, 0.2);
+    transition: all 0.3s ease;
+    margin-top: 20px;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 20px rgba(230, 57, 70, 0.3);
+}
+
+/* 5. RESULT DISPLAY (ส่วนแสดงผลลัพธ์) */
+.result-display {
+    background-color: #f1faee; /* พื้นหลังสีเขียวอ่อน */
+    border: 2px solid #457b9d;
+    border-radius: 15px;
+    padding: 30px 20px;
+    margin-top: 30px;
+    font-size: 4rem; /* ตัวเลขใหญ่ */
+    font-weight: 700;
+    color: #2ecc71; /* สีเขียวเริ่มต้น */
+    min-height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+/* แอนิเมชัน Pop */
+.animate-pop {
+    animation: popScale 0.3s ease-out;
+}
+
+@keyframes popScale {
+    0% { transform: scale(0.8); opacity: 0.5; }
+    70% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); }
+}
+
+/* 6. FOOTER */
+footer {
+    margin-top: 30px;
+    font-size: 0.9rem;
+    color: #a2aab0; /* สีเทาอ่อน */
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+/* Tablet (min-width: 600px) */
+@media (min-width: 600px) {
+    .container {
+        padding: 40px;
+        max-width: 550px;
+    }
+    header h1 {
+        font-size: 3rem;
+    }
+    header p {
+        font-size: 1.2rem;
+    }
+    .result-display {
+        font-size: 5rem;
+    }
+}
+
+/* Desktop (min-width: 1024px) */
+@media (min-width: 1024px) {
+    .container {
+        max-width: 600px;
+    }
+    header h1 {
+        font-size: 3.5rem;
+    }
+    header p {
+        font-size: 1.3rem;
+    }
+    .result-display {
+        font-size: 6rem;
+        padding: 40px 20px;
+    }
+}
